@@ -463,6 +463,25 @@
     }
     @media (max-width: 600px) {
       .inner { padding: 0 18px; }
+      .font-ctrl { display: none; }
+      .util-inner {
+        height: auto;
+        min-height: 36px;
+        padding: 8px 0;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .util-inner > div:first-child {
+        font-size: 0.72rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .util-right { flex-shrink: 0; }
+      .util-right a {
+        font-size: 0.74rem;
+        white-space: nowrap;
+      }
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
       .section { padding: 44px 0; }
       .mobile-bar {
