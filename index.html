@@ -460,7 +460,7 @@
     @media (max-width: 900px) {
       .gnb-inner { height: auto; padding: max(22px, env(safe-area-inset-top)) 0 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
       .logo { padding-left: max(24px, env(safe-area-inset-left)); }
-      nav.gnb { gap: 18px; overflow-x: auto; width: 100%; }
+      nav.gnb { gap: 18px; overflow-x: auto; width: 100%; padding-left: max(24px, env(safe-area-inset-left)); padding-right: 24px; }
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
       .quick-link { border-bottom: 1px solid var(--line); padding: 20px 8px; }
       .hub-grid, .info-grid, .dir-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -469,6 +469,7 @@
       .inner { padding: 0 18px; }
       .gnb-inner { padding: 20px 0 14px; }
       .logo { padding-left: max(18px, env(safe-area-inset-left)); }
+      nav.gnb { padding-left: max(18px, env(safe-area-inset-left)); padding-right: 18px; }
       #hub.section { padding-top: 22px; }
       .font-ctrl { display: none; }
       .util-inner {
