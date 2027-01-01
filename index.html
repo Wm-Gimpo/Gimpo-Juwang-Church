@@ -577,6 +577,11 @@
       background: #fff;
       width: 100%;
       max-width: 520px;
+      max-height: 88vh;
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       border-top: 4px solid var(--green);
       padding: 24px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.2);
@@ -797,21 +802,21 @@
           <img src="gallery/01-group.jpg" alt="주왕친구들 단체사진" loading="lazy">
           <div class="gallery-cap">주왕친구들 단체사진<span>공동체 모임</span></div>
         </button>
-        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/02-worship.jpg','주일예배 말씀','예배 현장')">
-          <img src="gallery/02-worship.jpg" alt="주일예배 말씀" loading="lazy">
-          <div class="gallery-cap">주일예배 말씀<span>예배 현장</span></div>
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/02-worship.jpg','다음세대찬양예배','예배 현장')">
+          <img src="gallery/02-worship.jpg" alt="다음세대찬양예배" loading="lazy">
+          <div class="gallery-cap">다음세대찬양예배<span>예배 현장</span></div>
         </button>
-        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/03-praise.jpg','찬양팀 연습','찬양 · 악기')">
-          <img src="gallery/03-praise.jpg" alt="찬양팀 연습" loading="lazy">
-          <div class="gallery-cap">찬양팀 연습<span>찬양 · 악기</span></div>
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/03-praise.jpg','다음세대 찬양팀 연습','찬양 · 악기')">
+          <img src="gallery/03-praise.jpg" alt="다음세대 찬양팀 연습" loading="lazy">
+          <div class="gallery-cap">다음세대 찬양팀 연습<span>찬양 · 악기</span></div>
         </button>
-        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/04-outing.jpg','야외 나들이','야외 활동')">
-          <img src="gallery/04-outing.jpg" alt="야외 나들이" loading="lazy">
-          <div class="gallery-cap">야외 나들이<span>야외 활동</span></div>
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/04-outing.jpg','다음세대 야구장 단합회','야외 활동')">
+          <img src="gallery/04-outing.jpg" alt="다음세대 야구장 단합회" loading="lazy">
+          <div class="gallery-cap">다음세대 야구장 단합회<span>야외 활동</span></div>
         </button>
-        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/05-meal.jpg','성도 식사 교제','식사 나눔')">
-          <img src="gallery/05-meal.jpg" alt="성도 식사 교제" loading="lazy">
-          <div class="gallery-cap">성도 식사 교제<span>식사 나눔</span></div>
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/05-meal.jpg','다음세대 토요 모임','식사 나눔')">
+          <img src="gallery/05-meal.jpg" alt="다음세대 토요 모임" loading="lazy">
+          <div class="gallery-cap">다음세대 토요 모임<span>식사 나눔</span></div>
         </button>
         <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/06-yut.jpg','교회 공동체 윷놀이','교제 시간')">
           <img src="gallery/06-yut.jpg" alt="교회 공동체 윷놀이" loading="lazy">
@@ -1535,7 +1540,11 @@
       } else {
         pdfBtn.style.display = "none";
       }
-      document.getElementById("jw-modal").classList.add("open");
+      const modal = document.getElementById("jw-modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      const modalBox = modal.querySelector(".jw-modal");
+      if (modalBox) modalBox.scrollTop = 0;
     }
     function openSummaryModal(date) {
       const b = RICH_BULLETINS[date];
@@ -1553,11 +1562,19 @@
       const pdfBtn = document.getElementById("jw-modal-pdf-btn");
       pdfBtn.style.display = "";
       pdfBtn.onclick = () => openBulletin(date);
-      document.getElementById("jw-modal").classList.add("open");
+      const modal = document.getElementById("jw-modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      const modalBox = modal.querySelector(".jw-modal");
+      if (modalBox) modalBox.scrollTop = 0;
     }
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeSummaryModal(); });
     function closeSummaryModal() {
-      document.getElementById("jw-modal").classList.remove("open");
+      const modal = document.getElementById("jw-modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      const pdfModal = document.getElementById("jw-pdf-modal");
+      if (!pdfModal || !pdfModal.classList.contains("open")) document.body.style.overflow = "";
     }
   
     function openGalleryModal(src, title, sub) {
@@ -1576,6 +1593,8 @@
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      var modalBox = modal.querySelector('.jw-modal');
+      if (modalBox) modalBox.scrollTop = 0;
     }
     function openGalleryAlbum(title, sub, items) {
       var modal = document.getElementById('jw-modal');
@@ -1597,6 +1616,8 @@
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      var modalBox = modal.querySelector('.jw-modal');
+      if (modalBox) modalBox.scrollTop = 0;
     }
   </script>
 
