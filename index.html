@@ -86,6 +86,7 @@
 
     /* Header & single-line GNB */
     header {
+      border-top: 3px solid var(--green);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -196,6 +197,7 @@
 
     /* Sections */
     .section { padding: 64px 0; }
+    #hub.section { padding-top: 28px; }
     .section-soft {
       background: var(--bg-soft);
       border-top: 1px solid var(--line);
@@ -240,7 +242,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      border-bottom: 4px solid var(--green-tint);
+      border-bottom: 2px solid #0B2918;
     }
     .sermon-thumb span {
       font-size: 0.82rem;
@@ -354,8 +356,9 @@
       color: var(--green-dark);
       line-height: 1.6;
       margin-bottom: 14px;
-      padding-left: 14px;
-      border-left: 3px solid var(--green-tint);
+      padding: 12px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
     }
     .welcome-panel p {
       font-size: 0.94rem;
@@ -455,7 +458,7 @@
     .mobile-bar { display: none; }
 
     @media (max-width: 900px) {
-      .gnb-inner { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .gnb-inner { height: auto; padding: max(22px, env(safe-area-inset-top)) 0 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
       nav.gnb { gap: 18px; overflow-x: auto; width: 100%; }
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
       .quick-link { border-bottom: 1px solid var(--line); padding: 20px 8px; }
@@ -463,6 +466,8 @@
     }
     @media (max-width: 600px) {
       .inner { padding: 0 18px; }
+      .gnb-inner { padding: 20px 0 14px; }
+      #hub.section { padding-top: 22px; }
       .font-ctrl { display: none; }
       .util-inner {
         height: auto;
@@ -636,14 +641,14 @@
             </div>
             <div class="sermon-box">
               <div class="sermon-thumb">
-                <span>2026.12.27 주일 주보 · 주의 말씀은 내 발에 등이요 내 길에 빛이니이다</span>
+                <span>2026.12.27</span>
                 <h3>그들이 인자가 구름을 타고 오는 것을 보리라</h3>
                 <p>마태복음 24:29-31 · 박성원 담임목사</p>
               </div>
               <div class="sermon-meta" style="align-items:center;gap:16px;">
                 <span class="sermon-summary-text">주일오후: 나의 영을 자손에게(이사야 44:1-8) · 수요예배: 사렙다 과부와 나아만(누가복음 4:25-30) · 다음세대: 아브라함 이야기(창세기 18장)</span>
                 <div class="sermon-meta-btns">
-                  <button type="button" class="btn-flat" onclick="openSummaryModal('2026-12-27')" style="cursor:pointer;font-family:inherit;">요약 보기</button>
+                  <button type="button" class="btn-flat" onclick="openSummaryModal('2026-12-27')" style="cursor:pointer;font-family:inherit;">설교 요약</button>
                   <button type="button" class="btn-solid" onclick="openBulletin('2026-12-27')" style="cursor:pointer;font-family:inherit;">주보 PDF</button>
                 </div>
               </div>
@@ -672,9 +677,8 @@
             </ul>
             <button type="button" id="bulletin-toggle-btn" class="board-more-toggle" onclick="toggleAllBulletins()">지난 주보 전체 보기 (13주) +</button>
             <ul id="board-notice" class="board-list">
-              <li><a href="#" onclick="return false;"><span class="board-title">2027년 교회 표어 — 「새 일을 행하리라」 (사 43:19)</span><span class="board-date">2027.01.01</span></a></li>
-              <li><a href="#" onclick="return false;"><span class="board-title">예배 시간 및 오시는 길 안내</span><span class="board-date">안내</span></a></li>
-              <li><a href="#" onclick="return false;"><span class="board-title">주보 아카이브 안내 (최근 3개월 · 13주)</span><span class="board-date">안내</span></a></li>
+              <li><a href="#" onclick="openNoticeModal('revival-10th');return false;"><span class="board-title">교회 설립 10주년 부흥회 안내</span><span class="board-date">2027.01.25</span></a></li>
+              <li><a href="#" onclick="openNoticeModal('bulletin-archive');return false;"><span class="board-title">주보 아카이브 안내 (최근 3개월 · 13주)</span><span class="board-date">안내</span></a></li>
             </ul>
           </div>
         </div>
@@ -688,7 +692,7 @@
           <div>
             <div class="sec-title-row">
               <h2 class="sec-title">예배 안내</h2>
-              <span class="sec-more">상가동 2층 204호</span>
+              
             </div>
             <table class="clean-table">
               <tbody>
@@ -715,7 +719,7 @@
               <p>
                 김포주왕교회는 대한예수교 장로회(합동) 남평양노회에 소속한 건강한 교회로, 교단 신학교는 (사당동)총회신학대학교입니다.
               </p>
-              <a class="btn-solid" href="tel:0319861255">전화 문의 · 031-986-1255</a>
+              <a class="btn-solid" href="#directions">오시는 길 보기</a>
             </div>
           </div>
         </div>
@@ -872,6 +876,71 @@
       window.open(url, "_blank", "noopener");
       setTimeout(() => URL.revokeObjectURL(url), 60000);
     }
+    const CHURCH_NOTICES = {
+      "revival-10th": {
+        title: "교회 설립 10주년 부흥회",
+        sub: "2027.01.25(월) ~ 2027.01.27(수) · 강사: 손선영 목사 (선한 목자 기념교회)",
+        body: "김포주왕교회 설립 10주년을 맞아 은혜의 부흥회를 엽니다. 성도님들의 많은 기도와 참여 바랍니다.",
+        items: [
+          "1일차 · 2027년 1월 25일(월): 20:00",
+          "2일차 · 2027년 1월 26일(화): 10:30 / 20:00",
+          "3일차 · 2027년 1월 27일(수): 10:30 / 20:00",
+          "강사: 손선영 목사 (선한 목자 기념교회)",
+          "장소: 김포주왕교회 본당"
+        ],
+        pdfDate: "2026-12-27"
+      },
+      "motto-2027": {
+        title: "2027년 교회 표어 — 「새 일을 행하리라」",
+        sub: "이사야 43장 19절 · 2027 Vision",
+        body: "보라 내가 새 일을 행하리니 이제 내가 나타낼 것이라 (사 43:19)",
+        items: [
+          "2027년 한 해 동안 말씀과 예배로 새 일을 기대하며 나아갑니다."
+        ],
+        pdfDate: null
+      },
+      "worship-guide": {
+        title: "예배 시간 및 오시는 길 안내",
+        sub: "김포주왕교회",
+        body: "주일 및 주중 예배 시간은 하단 '예배 안내' 표에서, 위치·대중교통·주차 정보는 '오시는 길'에서 확인하실 수 있습니다.",
+        items: [
+          "대표전화: 031-986-1255",
+          "위치: 경기 김포시 김포한강5로 417 김포한가람우미린아파트 상가동 2층 204호"
+        ],
+        pdfDate: null
+      },
+      "bulletin-archive": {
+        title: "주보 아카이브 안내",
+        sub: "최근 3개월 · 총 13주",
+        body: "주보 탭에서 지난 3개월치(2026.10.04 ~ 2026.12.27) 주보를 PDF로 바로 열거나 저장하실 수 있습니다.",
+        items: [
+          "매주 새로운 주보가 올라오면 최신순으로 업데이트됩니다."
+        ],
+        pdfDate: "2026-12-27"
+      }
+    };
+    function openNoticeModal(id) {
+      const n = CHURCH_NOTICES[id];
+      if (!n) return;
+      document.getElementById("jw-modal-title").textContent = n.title;
+      document.getElementById("jw-modal-sub").textContent = n.sub;
+      document.getElementById("jw-modal-body").textContent = n.body;
+      const ul = document.getElementById("jw-modal-notices");
+      ul.innerHTML = "";
+      (n.items || []).forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+      const pdfBtn = document.getElementById("jw-modal-pdf-btn");
+      if (n.pdfDate) {
+        pdfBtn.style.display = "";
+        pdfBtn.onclick = () => openBulletin(n.pdfDate);
+      } else {
+        pdfBtn.style.display = "none";
+      }
+      document.getElementById("jw-modal").classList.add("open");
+    }
     function openSummaryModal(date) {
       const b = RICH_BULLETINS[date];
       if (!b) return;
@@ -885,7 +954,9 @@
         li.textContent = n;
         ul.appendChild(li);
       });
-      document.getElementById("jw-modal-pdf-btn").onclick = () => openBulletin(date);
+      const pdfBtn = document.getElementById("jw-modal-pdf-btn");
+      pdfBtn.style.display = "";
+      pdfBtn.onclick = () => openBulletin(date);
       document.getElementById("jw-modal").classList.add("open");
     }
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeSummaryModal(); });
