@@ -601,6 +601,53 @@
       }
     }
 
+  
+    /* 갤러리 섹션 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .gallery-card {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0;
+      width: 100%;
+    }
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-cap {
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      border-top: 1px solid var(--line);
+    }
+    .gallery-cap span {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .gallery-cap { padding: 10px 10px; font-size: 0.82rem; }
+      .gallery-cap span { font-size: 0.72rem; }
+    }
   </style>
 </head>
 <body>
@@ -622,6 +669,7 @@
       <nav class="gnb" aria-label="주요 메뉴">
         <a href="#worship">교회소개·예배</a>
         <a href="#hub">설교·주보</a>
+        <a href="#gallery">갤러리</a>
         <a href="#directions">오시는길</a>
       </nav>
     </div>
@@ -729,7 +777,43 @@
     </section>
 
     <!-- 오시는 길 (실제 교회 외관 사진 + 깔끔한 텍스트 표) -->
-    <section id="directions" class="section">
+    <!-- 갤러리 -->
+  <section id="gallery" class="section" style="border-top:1px solid var(--line);">
+    <div class="inner">
+      <div class="sec-head">
+        <h2>갤러리</h2>
+        <span class="sub">김포주왕교회 공동체 소식과 일상 · 인물 보호를 위해 얼굴 모자이크 적용</span>
+      </div>
+      <div class="gallery-grid">
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/01-group.jpg','주왕친구들 단체사진','공동체 모임')">
+          <img src="gallery/01-group.jpg" alt="주왕친구들 단체사진" loading="lazy">
+          <div class="gallery-cap">주왕친구들 단체사진<span>공동체 모임</span></div>
+        </button>
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/02-worship.jpg','주일예배 말씀','예배 현장')">
+          <img src="gallery/02-worship.jpg" alt="주일예배 말씀" loading="lazy">
+          <div class="gallery-cap">주일예배 말씀<span>예배 현장</span></div>
+        </button>
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/03-praise.jpg','찬양팀 연습','찬양 · 악기')">
+          <img src="gallery/03-praise.jpg" alt="찬양팀 연습" loading="lazy">
+          <div class="gallery-cap">찬양팀 연습<span>찬양 · 악기</span></div>
+        </button>
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/04-outing.jpg','야외 나들이','야외 활동')">
+          <img src="gallery/04-outing.jpg" alt="야외 나들이" loading="lazy">
+          <div class="gallery-cap">야외 나들이<span>야외 활동</span></div>
+        </button>
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/05-meal.jpg','성도 식사 교제','식사 나눔')">
+          <img src="gallery/05-meal.jpg" alt="성도 식사 교제" loading="lazy">
+          <div class="gallery-cap">성도 식사 교제<span>식사 나눔</span></div>
+        </button>
+        <button type="button" class="gallery-card" onclick="openGalleryModal('gallery/06-yut.jpg','교회 공동체 윷놀이','교제 시간')">
+          <img src="gallery/06-yut.jpg" alt="교회 공동체 윷놀이" loading="lazy">
+          <div class="gallery-cap">교회 공동체 윷놀이<span>교제 시간</span></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="directions" class="section">
       <div class="inner">
         <div class="sec-title-row">
           <h2 class="sec-title">오시는 길</h2>
@@ -910,15 +994,6 @@
           "위치: 경기 김포시 김포한강5로 417 김포한가람우미린아파트 상가동 2층 204호"
         ],
         pdfDate: null
-      },
-      "bulletin-archive": {
-        title: "주보 아카이브 안내",
-        sub: "최근 3개월 · 총 13주",
-        body: "주보 탭에서 지난 3개월치(2026.10.04 ~ 2026.12.27) 주보를 PDF로 바로 열거나 저장하실 수 있습니다.",
-        items: [
-          "매주 새로운 주보가 올라오면 최신순으로 업데이트됩니다."
-        ],
-        pdfDate: "2026-12-27"
       }
     };
     function openNoticeModal(id) {
@@ -964,6 +1039,45 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeSummaryModal(); });
     function closeSummaryModal() {
       document.getElementById("jw-modal").classList.remove("open");
+    }
+  
+    function openGalleryModal(src, title, sub) {
+      var modal = document.getElementById('jw-modal');
+      if (!modal) { window.open(src, '_blank'); return; }
+      var mTitle = document.getElementById('jw-modal-title');
+      var mSub = document.getElementById('jw-modal-sub');
+      var mBody = document.getElementById('jw-modal-body');
+      var mNotices = document.getElementById('jw-modal-notices');
+      var mPdf = document.getElementById('jw-modal-pdf-btn');
+      if (mTitle) mTitle.textContent = title;
+      if (mSub) mSub.textContent = sub || '';
+      if (mBody) mBody.innerHTML = '<img src="' + src + '" alt="' + title + '" style="width:100%;height:auto;display:block;border:1px solid var(--line);">';
+      if (mNotices) mNotices.style.display = 'none';
+      if (mPdf) mPdf.style.display = 'none';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function openGalleryAlbum(title, sub, items) {
+      var modal = document.getElementById('jw-modal');
+      if (!modal) return;
+      var mTitle = document.getElementById('jw-modal-title');
+      var mSub = document.getElementById('jw-modal-sub');
+      var mBody = document.getElementById('jw-modal-body');
+      var mNotices = document.getElementById('jw-modal-notices');
+      var mPdf = document.getElementById('jw-modal-pdf-btn');
+      if (mTitle) mTitle.textContent = title;
+      if (mSub) mSub.textContent = sub || '';
+      if (mBody) {
+        mBody.innerHTML = items.map(function (it) {
+          return '<img src="' + it + '" alt="' + title + '" style="width:100%;height:auto;display:block;border:1px solid var(--line);margin-bottom:10px;">';
+        }).join('');
+      }
+      if (mNotices) mNotices.style.display = 'none';
+      if (mPdf) mPdf.style.display = 'none';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
     }
   </script>
 
