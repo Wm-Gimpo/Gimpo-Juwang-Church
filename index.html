@@ -559,11 +559,27 @@
       flex-shrink: 0;
     }
     .sermon-summary-text {
-      font-size: 0.9rem;
-      line-height: 1.55;
+      font-size: clamp(0.5rem, 2.55vw, 0.9rem);
+      line-height: 1.4;
       color: var(--text);
-      flex: 1;
       min-width: 0;
+      letter-spacing: -0.03em;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sermon-meta-summary {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .sermon-summary-text > span {
+      display: block;
+      white-space: nowrap;
+    }
+    .sermon-meta-summary .sermon-meta-btns {
+      justify-content: flex-end;
+      width: 100%;
     }
     .board-more-toggle {
       display: inline-block;
@@ -715,15 +731,19 @@
             </div>
             <div class="sermon-box">
               <div class="sermon-thumb">
-                <span>2026.12.27</span>
-                <h3>그들이 인자가 구름을 타고 오는 것을 보리라</h3>
-                <p>마태복음 24:29-31 · 박성원 담임목사</p>
+                <span>2027.01.03</span>
+                <h3>새 일을 행하리라</h3>
+                <p>이사야 43:14-21 · 박성원 담임목사</p>
               </div>
-              <div class="sermon-meta" style="align-items:center;gap:16px;">
-                <span class="sermon-summary-text">주일오후: 나의 영을 자손에게(이사야 44:1-8) · 수요예배: 사렙다 과부와 나아만(누가복음 4:25-30) · 다음세대: 아브라함 이야기(창세기 18장)</span>
+              <div class="sermon-meta sermon-meta-summary">
+                <div class="sermon-summary-text">
+                  <span>주일오후: 야베스가 하나님께 아뢰어 이르되(역대상 4:9-10)</span>
+                  <span>수요예배: 기도원 집회 참석 관계로 쉽니다</span>
+                  <span>다음세대: 아브라함 이야기(창세기 18장)</span>
+                </div>
                 <div class="sermon-meta-btns">
-                  <button type="button" class="btn-flat" onclick="openSummaryModal('2026-12-27')" style="cursor:pointer;font-family:inherit;">설교 요약</button>
-                  <button type="button" class="btn-solid" onclick="openBulletin('2026-12-27')" style="cursor:pointer;font-family:inherit;">주보 PDF</button>
+                  <button type="button" class="btn-flat" onclick="openSummaryModal('2027-01-03')" style="cursor:pointer;font-family:inherit;">설교 요약</button>
+                  <button type="button" class="btn-solid" onclick="openBulletin('2027-01-03')" style="cursor:pointer;font-family:inherit;">주보 PDF</button>
                 </div>
               </div>
             </div>
@@ -735,6 +755,7 @@
               <button class="board-tab" onclick="openBoard('notice', this)">공지·소식</button>
             </div>
             <ul id="board-bulletin" class="board-list active">
+              <li><a href="#" onclick="openBulletin('2027-01-03');return false;"><span class="board-title">2027년 1월 첫째 주 주보</span><span class="board-date">2027.01.03</span></a></li>
               <li><a href="#" onclick="openBulletin('2026-12-27');return false;"><span class="board-title">2026년 12월 넷째 주 주보</span><span class="board-date">2026.12.27</span></a></li>
               <li><a href="#" onclick="openBulletin('2026-12-20');return false;"><span class="board-title">2026년 12월 셋째 주 주보</span><span class="board-date">2026.12.20</span></a></li>
               <li><a href="#" onclick="openBulletin('2026-12-13');return false;"><span class="board-title">2026년 12월 둘째 주 주보</span><span class="board-date">2026.12.13</span></a></li>
@@ -749,7 +770,7 @@
               <li class="extra-bulletin"><a href="#" onclick="openBulletin('2026-10-11');return false;"><span class="board-title">2026년 10월 둘째 주 주보</span><span class="board-date">2026.10.11</span></a></li>
               <li class="extra-bulletin"><a href="#" onclick="openBulletin('2026-10-04');return false;"><span class="board-title">2026년 10월 첫째 주 주보</span><span class="board-date">2026.10.04</span></a></li>
             </ul>
-            <button type="button" id="bulletin-toggle-btn" class="board-more-toggle" onclick="toggleAllBulletins()">지난 주보 전체 보기 (13주) +</button>
+            <button type="button" id="bulletin-toggle-btn" class="board-more-toggle" onclick="toggleAllBulletins()">지난 주보 전체 보기 (14주) +</button>
             <ul id="board-notice" class="board-list">
               <li><a href="#" onclick="openNoticeModal('revival-10th');return false;"><span class="board-title">교회 설립 10주년 부흥회 안내</span><span class="board-date">2027.01.25</span></a></li>
             </ul>
@@ -1228,13 +1249,13 @@
     </div>
   </div>
   <script>
-    const RICH_BULLETINS = {"2026-12-27": {"id": "2026-12-27", "date": "2026-12-27", "volume": "주일 주보", "title": "그들이 인자가 구름을 타고 오는 것을 보리라", "scripture": "마태복음 24:29-31", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게(이사야 44:1-8) · 수요예배: 사렙다 과부와 나아만(누가복음 4:25-30) · 다음세대: 아브라함 이야기(창세기 18장)", "notices": ["송구영신 예배: 12월 31일(목) 오후 11시", "교회 설립 10주년 부흥회: 2027년 1월 25일(월)~27일(수), 강사 손선영 목사(선한 목자 기념교회)", "다음세대 청소년들의 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-12-27.pdf"}, "2026-12-20": {"id": "2026-12-20", "date": "2026-12-20", "volume": "주일 주보", "title": "한 아기가 우리에게서 났고", "scripture": "이사야 9:6-7", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게 · 수요예배: 너희는 귀하니라(마태복음 10:24-33) · 다음세대: 아브라함 이야기(창세기 18장)", "notices": ["성탄 감사 예배: 12월 25일(금) 오전 11시", "송구영신 예배: 12월 31일(목) 오후 11시"], "pdfUrl": "./bulletins/2026-12-20.pdf"}, "2026-12-13": {"id": "2026-12-13", "date": "2026-12-13", "volume": "주일 주보", "title": "베들레헴 에브라다야", "scripture": "미가 5:2", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게 · 수요예배: 그의 은혜로 부르신 이가(갈라디아서 1:11-17) · 다음세대: 아브라함 이야기(창세기 16장)", "notices": ["12월 예배 안내: 성탄 감사 예배(25일 오전 11시), 송구영신 예배(31일 오후 11시)"], "pdfUrl": "./bulletins/2026-12-13.pdf"}, "2026-12-06": {"id": "2026-12-06", "date": "2026-12-06", "volume": "주일 주보", "title": "오직 예수 뿐이네", "scripture": "창세기 2:14-15", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게 · 수요예배: 그의 은혜로 부르신 이가(갈라디아서 1:11-17) · 다음세대: 아브라함 이야기(창세기 15장)", "notices": ["12월 예배 안내: 성탄 감사 예배(25일 오전 11시), 송구영신 예배(31일 오후 11시)"], "pdfUrl": "./bulletins/2026-12-06.pdf"}, "2026-11-29": {"id": "2026-11-29", "date": "2026-11-29", "volume": "주일 주보", "title": "그리스도 안에서 예가 되니", "scripture": "고린도후서 1:15-22", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게 · 수요예배: 사사들이 치리하던 때에(룻기 1:1-5) · 다음세대: 아브라함 이야기(창세기 14장)", "notices": ["추수감사주일 찬양 순서 준비 감사 및 성탄절 찬양 준비 안내"], "pdfUrl": "./bulletins/2026-11-29.pdf"}, "2026-11-22": {"id": "2026-11-22", "date": "2026-11-22", "volume": "주일 주보 (성찬식)", "title": "아둘람 굴로 도망하매", "scripture": "사무엘상 22:1-2", "preacher": "박성원 담임목사", "summary": "수요예배: 그를 믿음으로 말미암아(에베소서 3:1-13) · 다음세대: 아브라함 이야기(창세기 13장)", "notices": ["주일 오전 성찬식 거행", "다음세대 청소년 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-11-22.pdf"}, "2026-11-15": {"id": "2026-11-15", "date": "2026-11-15", "volume": "주일 주보", "title": "믿음의 주인 예수를 바라보자", "scripture": "히브리서 11:39-12:3", "preacher": "박성원 담임목사", "summary": "수요예배: 하나님의 영은(창세기 1:2) · 다음세대: 아브라함 이야기(창세기 12장)", "notices": ["다음 주일 추수감사예배 예고"], "pdfUrl": "./bulletins/2026-11-15.pdf"}, "2026-11-08": {"id": "2026-11-08", "date": "2026-11-08", "volume": "주일 주보", "title": "믿음으로 그들은", "scripture": "히브리서 11:32-38", "preacher": "박성원 담임목사", "summary": "수요예배: 하나님의 영은(창세기 1:2) · 다음세대: 아브라함 이야기(창세기 12장)", "notices": ["다음세대 청소년 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-11-08.pdf"}, "2026-11-01": {"id": "2026-11-01", "date": "2026-11-01", "volume": "주일 주보", "title": "믿음으로 여리고를", "scripture": "히브리서 11:30-31", "preacher": "박성원 담임목사", "summary": "주일오후: 그때에(사무엘상 28:1-2, 30:6-8) · 수요예배: 내가 능히 이 일 할 줄을 믿느냐(마태복음 9:27-34) · 다음세대: 하나님의 두 가지 사랑", "notices": ["다음세대 청소년 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-11-01.pdf"}, "2026-10-25": {"id": "2026-10-25", "date": "2026-10-25", "volume": "주일 주보", "title": "믿음으로 애굽을 떠나", "scripture": "히브리서 11:27-29", "preacher": "박성원 담임목사", "summary": "주일오후: 그때에(사무엘상 28:1-2, 30:6-8) · 수요예배: 내가 능히 이 일 할 줄을 믿느냐(마태복음 9:27-34) · 다음세대: 하나님의 두 가지 사랑", "notices": ["다음세대 청소년 원데이 캠프(10월 24~25일) 주간"], "pdfUrl": "./bulletins/2026-10-25.pdf"}, "2026-10-18": {"id": "2026-10-18", "date": "2026-10-18", "volume": "주일 주보", "title": "믿음으로 모세의 부모가", "scripture": "히브리서 11:24-26", "preacher": "박성원 담임목사", "summary": "주일오후: 그때에(사무엘상 28:1-2, 30:6-8) · 수요예배: 그의 이름을 솔로몬이라(역대상 22:9-10, 열왕기상 11:1-3)", "notices": ["다음세대 청소년 원데이 캠프(One-day Camp): 10월 24일(토)~25일(주일)"], "pdfUrl": "./bulletins/2026-10-18.pdf"}, "2026-10-11": {"id": "2026-10-11", "date": "2026-10-11", "volume": "주일 주보", "title": "믿음으로 모세의 부모가", "scripture": "히브리서 11:23", "preacher": "박성원 담임목사", "summary": "주일오후: 그때에(사무엘상 28:1-2, 30:6-8) · 수요예배: 그의 이름을 솔로몬이라(역대상 22:9-10, 열왕기상 11:1-3)", "notices": ["다음세대 청소년 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-10-11.pdf"}, "2026-10-04": {"id": "2026-10-04", "date": "2026-10-04", "volume": "주일 주보", "title": "하나님의 두 가지 사랑", "scripture": "요한복음 1:12-13, 3:16", "preacher": "박성원 담임목사", "summary": "주일오후: 내가 살아 있는 동안(시편 104:27-35) · 수요예배: 이는 다윗의 마지막 말이라(사무엘하 23:1-7) · 다음세대: 하나님의 성품", "notices": ["다음세대 신앙 성장 기도 부탁"], "pdfUrl": "./bulletins/2026-10-04.pdf"}};
+    const RICH_BULLETINS = {"2027-01-03":{"id":"2027-01-03","date":"2027-01-03","volume":"주일 주보","title":"새 일을 행하리라","scripture":"이사야 43:14-21","preacher":"박성원 담임목사","summary":"주일오후: 야베스가 하나님께 아뢰어 이르되(역대상 4:9-10) · 수요예배: 기도원 집회 참석 관계로 쉽니다 · 다음세대: 아브라함 이야기(창세기 18장)","notices":["새해를 맞이하여 이번 한 주간도 주님의 은혜 안에서 승리하시기를 간절히 소망합니다.","이번 주 수요 예배는 기도원 집회 참석 관계로 쉽니다.","교회 설립 10주년 부흥회: 2027년 1월 25일(월)~27일(수), 강사 손선영 목사(선한 목자 기념교회)"],"pdfUrl":"./bulletins/2027-01-03.pdf"},"2026-12-27": {"id": "2026-12-27", "date": "2026-12-27", "volume": "주일 주보", "title": "그들이 인자가 구름을 타고 오는 것을 보리라", "scripture": "마태복음 24:29-31", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게(이사야 44:1-8) · 수요예배: 사렙다 과부와 나아만(누가복음 4:25-30) · 다음세대: 아브라함 이야기(창세기 18장)", "notices": ["송구영신 예배: 12월 31일(목) 오후 11시", "교회 설립 10주년 부흥회: 2027년 1월 25일(월)~27일(수), 강사 손선영 목사(선한 목자 기념교회)", "다음세대 청소년들의 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-12-27.pdf"}, "2026-12-20": {"id": "2026-12-20", "date": "2026-12-20", "volume": "주일 주보", "title": "한 아기가 우리에게서 났고", "scripture": "이사야 9:6-7", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게 · 수요예배: 너희는 귀하니라(마태복음 10:24-33) · 다음세대: 아브라함 이야기(창세기 18장)", "notices": ["성탄 감사 예배: 12월 25일(금) 오전 11시", "송구영신 예배: 12월 31일(목) 오후 11시"], "pdfUrl": "./bulletins/2026-12-20.pdf"}, "2026-12-13": {"id": "2026-12-13", "date": "2026-12-13", "volume": "주일 주보", "title": "베들레헴 에브라다야", "scripture": "미가 5:2", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게 · 수요예배: 그의 은혜로 부르신 이가(갈라디아서 1:11-17) · 다음세대: 아브라함 이야기(창세기 16장)", "notices": ["12월 예배 안내: 성탄 감사 예배(25일 오전 11시), 송구영신 예배(31일 오후 11시)"], "pdfUrl": "./bulletins/2026-12-13.pdf"}, "2026-12-06": {"id": "2026-12-06", "date": "2026-12-06", "volume": "주일 주보", "title": "오직 예수 뿐이네", "scripture": "창세기 2:14-15", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게 · 수요예배: 그의 은혜로 부르신 이가(갈라디아서 1:11-17) · 다음세대: 아브라함 이야기(창세기 15장)", "notices": ["12월 예배 안내: 성탄 감사 예배(25일 오전 11시), 송구영신 예배(31일 오후 11시)"], "pdfUrl": "./bulletins/2026-12-06.pdf"}, "2026-11-29": {"id": "2026-11-29", "date": "2026-11-29", "volume": "주일 주보", "title": "그리스도 안에서 예가 되니", "scripture": "고린도후서 1:15-22", "preacher": "박성원 담임목사", "summary": "주일오후: 나의 영을 자손에게 · 수요예배: 사사들이 치리하던 때에(룻기 1:1-5) · 다음세대: 아브라함 이야기(창세기 14장)", "notices": ["추수감사주일 찬양 순서 준비 감사 및 성탄절 찬양 준비 안내"], "pdfUrl": "./bulletins/2026-11-29.pdf"}, "2026-11-22": {"id": "2026-11-22", "date": "2026-11-22", "volume": "주일 주보 (성찬식)", "title": "아둘람 굴로 도망하매", "scripture": "사무엘상 22:1-2", "preacher": "박성원 담임목사", "summary": "수요예배: 그를 믿음으로 말미암아(에베소서 3:1-13) · 다음세대: 아브라함 이야기(창세기 13장)", "notices": ["주일 오전 성찬식 거행", "다음세대 청소년 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-11-22.pdf"}, "2026-11-15": {"id": "2026-11-15", "date": "2026-11-15", "volume": "주일 주보", "title": "믿음의 주인 예수를 바라보자", "scripture": "히브리서 11:39-12:3", "preacher": "박성원 담임목사", "summary": "수요예배: 하나님의 영은(창세기 1:2) · 다음세대: 아브라함 이야기(창세기 12장)", "notices": ["다음 주일 추수감사예배 예고"], "pdfUrl": "./bulletins/2026-11-15.pdf"}, "2026-11-08": {"id": "2026-11-08", "date": "2026-11-08", "volume": "주일 주보", "title": "믿음으로 그들은", "scripture": "히브리서 11:32-38", "preacher": "박성원 담임목사", "summary": "수요예배: 하나님의 영은(창세기 1:2) · 다음세대: 아브라함 이야기(창세기 12장)", "notices": ["다음세대 청소년 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-11-08.pdf"}, "2026-11-01": {"id": "2026-11-01", "date": "2026-11-01", "volume": "주일 주보", "title": "믿음으로 여리고를", "scripture": "히브리서 11:30-31", "preacher": "박성원 담임목사", "summary": "주일오후: 그때에(사무엘상 28:1-2, 30:6-8) · 수요예배: 내가 능히 이 일 할 줄을 믿느냐(마태복음 9:27-34) · 다음세대: 하나님의 두 가지 사랑", "notices": ["다음세대 청소년 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-11-01.pdf"}, "2026-10-25": {"id": "2026-10-25", "date": "2026-10-25", "volume": "주일 주보", "title": "믿음으로 애굽을 떠나", "scripture": "히브리서 11:27-29", "preacher": "박성원 담임목사", "summary": "주일오후: 그때에(사무엘상 28:1-2, 30:6-8) · 수요예배: 내가 능히 이 일 할 줄을 믿느냐(마태복음 9:27-34) · 다음세대: 하나님의 두 가지 사랑", "notices": ["다음세대 청소년 원데이 캠프(10월 24~25일) 주간"], "pdfUrl": "./bulletins/2026-10-25.pdf"}, "2026-10-18": {"id": "2026-10-18", "date": "2026-10-18", "volume": "주일 주보", "title": "믿음으로 모세의 부모가", "scripture": "히브리서 11:24-26", "preacher": "박성원 담임목사", "summary": "주일오후: 그때에(사무엘상 28:1-2, 30:6-8) · 수요예배: 그의 이름을 솔로몬이라(역대상 22:9-10, 열왕기상 11:1-3)", "notices": ["다음세대 청소년 원데이 캠프(One-day Camp): 10월 24일(토)~25일(주일)"], "pdfUrl": "./bulletins/2026-10-18.pdf"}, "2026-10-11": {"id": "2026-10-11", "date": "2026-10-11", "volume": "주일 주보", "title": "믿음으로 모세의 부모가", "scripture": "히브리서 11:23", "preacher": "박성원 담임목사", "summary": "주일오후: 그때에(사무엘상 28:1-2, 30:6-8) · 수요예배: 그의 이름을 솔로몬이라(역대상 22:9-10, 열왕기상 11:1-3)", "notices": ["다음세대 청소년 신앙 성장을 위한 기도 부탁"], "pdfUrl": "./bulletins/2026-10-11.pdf"}, "2026-10-04": {"id": "2026-10-04", "date": "2026-10-04", "volume": "주일 주보", "title": "하나님의 두 가지 사랑", "scripture": "요한복음 1:12-13, 3:16", "preacher": "박성원 담임목사", "summary": "주일오후: 내가 살아 있는 동안(시편 104:27-35) · 수요예배: 이는 다윗의 마지막 말이라(사무엘하 23:1-7) · 다음세대: 하나님의 성품", "notices": ["다음세대 신앙 성장 기도 부탁"], "pdfUrl": "./bulletins/2026-10-04.pdf"}};
     let showingAllBulletins = false;
     function toggleAllBulletins(forceShow) {
       showingAllBulletins = typeof forceShow === "boolean" ? forceShow : !showingAllBulletins;
       document.querySelectorAll(".extra-bulletin").forEach(el => el.classList.toggle("show", showingAllBulletins));
       const btn = document.getElementById("bulletin-toggle-btn");
-      if (btn) btn.textContent = showingAllBulletins ? "최근 5주만 보기 -" : "지난 주보 전체 보기 (13주) +";
+      if (btn) btn.textContent = showingAllBulletins ? "최근 5주만 보기 -" : "지난 주보 전체 보기 (14주) +";
     }
     const PDFJS_SCRIPT_PATH = "vendor/pdfjs/pdf.min.js";
     const PDFJS_WORKER_PATH = "vendor/pdfjs/pdf.worker.min.js";
